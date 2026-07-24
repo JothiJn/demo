@@ -1,0 +1,374 @@
+/* ─── Screen 2: Live Transmission ─── */
+
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ─── Left Rail (desktop only) ─── */
+.leftRail {
+  display: none;
+  width: 64px;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--sp-lg) 0;
+  gap: var(--sp-xl);
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  margin: var(--sp-md) 0 var(--sp-md) var(--sp-sm);
+}
+
+@media (min-width: 1024px) {
+  .leftRail { display: flex; }
+}
+
+.railIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--ease);
+  background: transparent;
+}
+
+.railIcon:hover {
+  color: var(--cream);
+}
+
+/* ─── Main Content ─── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-md);
+  min-width: 0;
+}
+
+/* ─── Top Bar ─── */
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-sm) var(--sp-md);
+  margin-bottom: var(--sp-md);
+  flex-shrink: 0;
+}
+
+.topLogo {
+  font-family: var(--font-grotesk);
+  font-size: 14px;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+}
+
+/* ─── Progress Pill ─── */
+.progressPill {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  padding: var(--sp-sm) var(--sp-lg);
+  border-radius: var(--r-full);
+}
+
+.progressText {
+  font-family: var(--font-grotesk);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: all var(--ease);
+}
+
+.dotAnswered {
+  background: var(--neon);
+  box-shadow: 0 0 6px rgba(111, 255, 0, 0.4);
+}
+
+.dotActive {
+  background: var(--neon);
+  box-shadow: 0 0 10px rgba(111, 255, 0, 0.6);
+  animation: dotPulse 1.5s ease-in-out infinite;
+}
+
+.dotRemaining {
+  background: transparent;
+  border: 1.5px solid rgba(239, 244, 255, 0.25);
+}
+
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 6px rgba(111, 255, 0, 0.4); }
+  50% { transform: scale(1.4); box-shadow: 0 0 14px rgba(111, 255, 0, 0.8); }
+}
+
+.endBtn {
+  font-family: var(--font-grotesk);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  padding: var(--sp-xs) var(--sp-md);
+  border-radius: var(--r-full);
+  border: 1.5px solid var(--amber);
+  color: var(--amber);
+  background: transparent;
+  transition: background var(--ease);
+}
+
+.endBtn:hover {
+  background: rgba(255, 184, 0, 0.1);
+}
+
+/* ─── Central Panel ─── */
+.centralPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-xl);
+  padding: var(--sp-xl);
+  min-height: 0;
+  position: relative;
+}
+
+/* ─── Signal Orb ─── */
+.orbContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-lg);
+  margin-bottom: var(--sp-xl);
+}
+
+.signalOrb {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%,
+    var(--purple-start) 0%,
+    var(--purple-end) 60%,
+    rgba(1, 8, 40, 0.8) 100%);
+  position: relative;
+  cursor: pointer;
+  transition: transform var(--ease);
+  border: none;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signalOrb:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.signalOrb::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--neon);
+  opacity: 0.3;
+  transition: all var(--ease);
+}
+
+.signalOrb:hover {
+  transform: scale(1.05);
+}
+
+.orbListening {
+  animation: orbBreath 2s ease-in-out infinite;
+}
+
+.orbListening::after {
+  opacity: 1;
+  box-shadow: 0 0 30px rgba(111, 255, 0, 0.4);
+  animation: ringPulse 1.5s ease-in-out infinite;
+}
+
+.orbAnalyzing {
+  animation: orbSpin 3s linear infinite;
+}
+
+.orbAnalyzing::after {
+  border-color: var(--amber);
+  opacity: 0.6;
+  animation: ringPulse 1s ease-in-out infinite;
+}
+
+@keyframes orbBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes orbSpin {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* ─── Status Label ─── */
+.statusLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  transition: color var(--ease);
+}
+
+.statusListening { color: var(--neon); }
+.statusTransmitting { color: var(--purple-start); }
+
+.statusDecoding {
+  color: var(--amber);
+  animation: amberPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes amberPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ─── Question Caption Bubble ─── */
+.questionBubble {
+  max-width: 700px;
+  width: 100%;
+  padding: var(--sp-lg) var(--sp-xl);
+  border-radius: var(--r-lg);
+  text-align: center;
+  margin-bottom: var(--sp-lg);
+}
+
+.questionText {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cream);
+  text-transform: none;
+}
+
+/* ─── Error ─── */
+.errorBox {
+  padding: var(--sp-md);
+  background: rgba(255, 184, 0, 0.08);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--r-sm);
+  color: var(--cream);
+  font-size: 13px;
+  width: 100%;
+  max-width: 700px;
+  text-transform: none;
+}
+
+/* ─── Live Transcript Bar ─── */
+.transcriptBar {
+  width: 100%;
+  max-width: 700px;
+  min-height: 80px;
+  padding: var(--sp-md) var(--sp-lg);
+  border-radius: var(--r-lg);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(239, 244, 255, 0.7);
+  text-transform: none;
+  margin-top: auto;
+}
+
+/* ─── Skeleton Loader ─── */
+@keyframes shimmer {
+  0% { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+
+.skeletonLoader {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+
+.skeletonLine {
+  height: 12px;
+  border-radius: var(--r-sm);
+  background: linear-gradient(90deg, rgba(239,244,255,0.03) 25%, rgba(239,244,255,0.08) 50%, rgba(239,244,255,0.03) 75%);
+  background-size: 600px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+.skeletonLine:nth-child(1) { width: 100%; }
+.skeletonLine:nth-child(2) { width: 90%; }
+.skeletonLine:nth-child(3) { width: 70%; }
+
+/* ─── Bottom Toolbar ─── */
+.bottomToolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-md);
+  padding: var(--sp-sm) var(--sp-lg);
+  border-radius: var(--r-full);
+  margin-top: var(--sp-md);
+  flex-shrink: 0;
+}
+
+.toolbarBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+  color: var(--text-muted);
+  background: transparent;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  padding: var(--sp-xs) var(--sp-sm);
+  border-radius: var(--r-md);
+  transition: color var(--ease);
+}
+
+.toolbarBtn:hover {
+  color: var(--cream);
+}
+
+.toolbarBtnActive {
+  color: var(--neon);
+}
+
+.toolbarBtnSubmit {
+  color: var(--neon);
+  font-family: var(--font-grotesk);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+.toolbarBtnSubmit:hover {
+  color: var(--cream);
+  text-shadow: 0 0 10px rgba(111, 255, 0, 0.5);
+}
+
+/* ─── Cursor Blink ─── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

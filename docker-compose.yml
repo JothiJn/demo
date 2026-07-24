@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pwndora-backend
+    ports:
+      - "8000:8000"
+    environment:
+      # Use an environment file or define variables here
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      # Mount the database directory so SQLite data persists across container restarts
+      - ./backend/data:/app/data
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: pwndora-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -1,0 +1,486 @@
+/* ─── Screen 3: Decoded Report ─── */
+
+.container {
+  min-height: 100vh;
+  padding: var(--sp-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ─── Verdict Hero ─── */
+.verdictHero {
+  text-align: center;
+  padding: var(--sp-2xl) 0;
+  position: relative;
+}
+
+.heroHeading {
+  font-family: var(--font-grotesk);
+  font-size: clamp(48px, 10vw, 100px);
+  line-height: 0.9;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+}
+
+.cursiveVerdict {
+  font-family: var(--font-condiment);
+  font-size: clamp(36px, 6vw, 72px);
+  text-transform: none;
+  position: absolute;
+  right: 10%;
+  top: 50%;
+  transform: rotate(-3deg) translateY(-50%);
+  mix-blend-mode: exclusion;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.verdictHire { color: var(--neon); }
+.verdictConsider { color: var(--amber); }
+.verdictPass { color: rgba(239, 244, 255, 0.4); }
+
+/* ─── Overall Score Section ─── */
+.overallSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2xl);
+  padding: var(--sp-xl) 0;
+  margin-bottom: var(--sp-xl);
+  flex-wrap: wrap;
+}
+
+/* ─── Circular Score Gauge ─── */
+.scoreGauge {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.scoreGauge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(
+    var(--neon) var(--score-pct, 70%),
+    rgba(239, 244, 255, 0.08) var(--score-pct, 70%)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.scoreGauge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(111, 255, 0, 0.15);
+  pointer-events: none;
+}
+
+.gaugeValue {
+  font-family: var(--font-grotesk);
+  font-size: 48px;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.gaugeMax {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.reasoningText {
+  max-width: 500px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  text-transform: none;
+}
+
+/* ─── Signal Breakdown Row ─── */
+.breakdownRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-2xl);
+}
+
+@media (max-width: 768px) {
+  .breakdownRow { grid-template-columns: repeat(2, 1fr); }
+}
+
+.statCard {
+  padding: var(--sp-lg);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+
+.statValue {
+  font-family: var(--font-grotesk);
+  font-size: 36px;
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: var(--sp-xs);
+}
+
+.statBarTrack {
+  width: 100%;
+  height: 4px;
+  background: rgba(239, 244, 255, 0.06);
+  border-radius: var(--r-full);
+  overflow: hidden;
+  margin-bottom: var(--sp-sm);
+}
+
+.statBarFill {
+  height: 100%;
+  background: var(--neon);
+  border-radius: var(--r-full);
+  box-shadow: 0 0 8px rgba(111, 255, 0, 0.3);
+  transition: width 0.8s ease;
+}
+
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ─── Per-Question Grid ─── */
+.gridHeading {
+  font-family: var(--font-grotesk);
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  margin-bottom: var(--sp-lg);
+}
+
+.questionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-lg);
+  margin-bottom: var(--sp-2xl);
+}
+
+@media (max-width: 1024px) {
+  .questionGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .questionGrid { grid-template-columns: 1fr; }
+}
+
+/* ─── Question Card (NFT-style) ─── */
+.qCard {
+  border-radius: var(--r-xl);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform var(--ease);
+  overflow: hidden;
+}
+
+.qCard:hover {
+  transform: translateY(-4px);
+}
+
+.qCardBody {
+  padding: var(--sp-lg);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.qCardSignal {
+  font-family: var(--font-grotesk);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.qCardType {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  display: inline-block;
+  width: fit-content;
+}
+
+.qTypeTechnical {
+  background: rgba(111, 255, 0, 0.08);
+  color: var(--neon);
+}
+
+.qTypeBehavioral {
+  background: rgba(183, 36, 255, 0.1);
+  color: var(--purple-start);
+}
+
+.qTypeScenario {
+  background: rgba(255, 184, 0, 0.1);
+  color: var(--amber);
+}
+
+.qCardExcerpt {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(239, 244, 255, 0.6);
+  text-transform: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Card Bottom Bar ─── */
+.qCardBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-sm) var(--sp-lg);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  margin: 0 var(--sp-sm) var(--sp-sm);
+  border-radius: var(--r-lg);
+}
+
+.qCardScore {
+  font-family: var(--font-grotesk);
+  font-size: 18px;
+  color: var(--cream);
+}
+
+.qCardChevron {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-start), var(--purple-end));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  transition: transform var(--ease);
+  border: none;
+  cursor: pointer;
+}
+
+.qCardChevronOpen {
+  transform: rotate(90deg);
+}
+
+/* ─── Expanded Detail ─── */
+.qDetail {
+  padding: 0 var(--sp-lg) var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+}
+
+.detailLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--sp-xs);
+}
+
+.transcriptText {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(239, 244, 255, 0.7);
+  text-transform: none;
+  padding: var(--sp-md);
+  background: rgba(239, 244, 255, 0.02);
+  border-radius: var(--r-md);
+}
+
+/* ─── Strengths & Gaps ─── */
+.feedbackList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+}
+
+.strengthItem {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: var(--sp-sm) var(--sp-md);
+  border-radius: var(--r-sm);
+  color: var(--cream);
+  text-transform: none;
+  display: flex;
+  gap: var(--sp-sm);
+  align-items: flex-start;
+}
+
+.strengthItem svg { color: var(--neon); flex-shrink: 0; margin-top: 2px; }
+
+.gapItem {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: var(--sp-sm) var(--sp-md);
+  border-radius: var(--r-sm);
+  color: var(--cream);
+  text-transform: none;
+  display: flex;
+  gap: var(--sp-sm);
+  align-items: flex-start;
+}
+
+.gapItem svg { color: var(--amber); flex-shrink: 0; margin-top: 2px; }
+
+/* ─── Concept Chips ─── */
+.conceptsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+}
+
+.conceptChip {
+  padding: 3px 12px;
+  border-radius: var(--r-full);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  border: 1px solid rgba(183, 36, 255, 0.25);
+  color: var(--purple-start);
+}
+
+/* ─── STAR Coach Card ─── */
+.starCoach {
+  padding: var(--sp-lg);
+  border-radius: var(--r-lg);
+}
+
+.starHeading {
+  font-family: var(--font-condiment);
+  font-size: 28px;
+  color: var(--purple-start);
+  text-transform: none;
+  margin-bottom: var(--sp-md);
+}
+
+.starGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-sm);
+  margin-bottom: var(--sp-md);
+}
+
+.starElement {
+  text-align: center;
+  padding: var(--sp-sm);
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.starPresent {
+  background: rgba(111, 255, 0, 0.06);
+  color: var(--neon);
+}
+
+.starMissing {
+  background: rgba(255, 184, 0, 0.06);
+  color: var(--amber);
+}
+
+.coachMessage {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: rgba(239, 244, 255, 0.7);
+  line-height: 1.6;
+  text-transform: none;
+  padding-top: var(--sp-sm);
+  border-top: 1px solid rgba(183, 36, 255, 0.1);
+}
+
+/* ─── Actions ─── */
+.actions {
+  display: flex;
+  gap: var(--sp-md);
+  justify-content: center;
+  padding-bottom: var(--sp-2xl);
+  flex-wrap: wrap;
+}
+
+.downloadBtn {
+  font-family: var(--font-grotesk);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  padding: var(--sp-md) var(--sp-xl);
+  border-radius: var(--r-lg);
+  color: var(--cream);
+  background: transparent;
+  border: 1.5px solid rgba(239, 244, 255, 0.15);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  transition: all var(--ease);
+  position: relative;
+}
+
+.downloadBtn::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 60%;
+  height: 2px;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  transition: transform var(--ease);
+}
+
+.downloadBtn:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.downloadBtn:hover {
+  border-color: var(--neon);
+}
+
+.retryBtn {
+  font-family: var(--font-grotesk);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  padding: var(--sp-md) var(--sp-xl);
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, var(--purple-start), var(--purple-end));
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.retryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(183, 36, 255, 0.3);
+}
+
+/* ─── Print ─── */
+@media print {
+  body { background: #010828 !important; color: #EFF4FF !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .container { padding: 0; }
+  .actions { display: none !important; }
+  .qCard { break-inside: avoid; }
+  .breakdownRow { break-inside: avoid; }
+}
